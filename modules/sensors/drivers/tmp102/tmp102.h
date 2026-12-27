@@ -12,12 +12,11 @@
 
 // register addresses
 #define TMP102_TEMP_REG 0x00 // temperature register
+/* UNUSED REGISTERS:
 #define TMP102_CONFIG_REG 0x01 // config register
 #define TMP102_TLOW_REG 0x02 // low limit register
 #define TMP102_THIGH_REG 0x03 // high limit register
-
-// configuration bits (TODO)
-#define TMP102_EM_CFG_BIT// extended mode bit (BIT IS 4 IN BYTE 2 of config)
+*/
 
 typedef struct {
     /* Reads len bytes starting at register reg. Returns 0 on success. */
@@ -29,12 +28,10 @@ typedef struct {
     void *handle;
 } tmp102_ctx_t;
 
-/* TODO(workshop): register map and configuration bits from the TMP102 datasheet. 
+/* read the raw temperature register. Returns 0 on success. */
+int tmp102_read_raw(const tmp102_ctx_t *ctx, uint16_t *raw);
 
-/* TODO(workshop): read the raw temperature register. Returns 0 on success. */
-int tmp102_read_raw(const tmp102_ctx_t *ctx, int16_t *raw);
-
-/* TODO(workshop): convert a raw reading to degrees Celsius (datasheet resolution). */
-float tmp102_raw_to_celsius(int16_t raw);
+/* convert a raw reading to degrees Celsius (datasheet resolution). */
+float tmp102_raw_to_celsius(uint16_t raw);
 
 #endif /* SENSORS_DRIVERS_TMP102_H_ */
